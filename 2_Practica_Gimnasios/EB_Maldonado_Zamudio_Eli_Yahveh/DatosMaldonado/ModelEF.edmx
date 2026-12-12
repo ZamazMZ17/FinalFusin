@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <Schema Namespace="SedesFitDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Franquicia">
+          <Key>
+            <PropertyRef Name="IdFranquicia" />
+          </Key>
+          <Property Name="IdFranquicia" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="RUC" Type="char" MaxLength="11" Nullable="false" />
+          <Property Name="PaisOrigen" Type="varchar" MaxLength="60" />
+          <Property Name="Eliminado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Distribuidor">
+          <Key>
+            <PropertyRef Name="IdDistribuidor" />
+          </Key>
+          <Property Name="IdDistribuidor" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RUC" Type="char" MaxLength="11" Nullable="false" />
+          <Property Name="RazonSocial" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="Rubro" Type="varchar" MaxLength="100" />
+          <Property Name="Eliminado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Sede">
+          <Key>
+            <PropertyRef Name="IdSede" />
+          </Key>
+          <Property Name="IdSede" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="Direccion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="Estado" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="FechaInauguracion" Type="date" Nullable="false" />
+          <Property Name="FechaClausura" Type="date" />
+          <Property Name="IdFranquicia" Type="int" Nullable="false" />
+          <Property Name="IdDistribuidor" Type="int" Nullable="false" />
+          <Property Name="Eliminado" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Sede_Franquicia">
+          <End Role="Franquicia" Type="Self.Franquicia" Multiplicity="1" />
+          <End Role="Sede" Type="Self.Sede" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Franquicia">
+              <PropertyRef Name="IdFranquicia" />
+            </Principal>
+            <Dependent Role="Sede">
+              <PropertyRef Name="IdFranquicia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sede_Distribuidor">
+          <End Role="Distribuidor" Type="Self.Distribuidor" Multiplicity="1" />
+          <End Role="Sede" Type="Self.Sede" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Distribuidor">
+              <PropertyRef Name="IdDistribuidor" />
+            </Principal>
+            <Dependent Role="Sede">
+              <PropertyRef Name="IdDistribuidor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SedesFitDBModelStoreContainer">
+          <EntitySet Name="Franquicia" EntityType="Self.Franquicia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Distribuidor" EntityType="Self.Distribuidor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sede" EntityType="Self.Sede" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Sede_Franquicia" Association="Self.FK_Sede_Franquicia">
+            <End Role="Franquicia" EntitySet="Franquicia" />
+            <End Role="Sede" EntitySet="Sede" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sede_Distribuidor" Association="Self.FK_Sede_Distribuidor">
+            <End Role="Distribuidor" EntitySet="Distribuidor" />
+            <End Role="Sede" EntitySet="Sede" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <Schema Namespace="SedesFitDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Franquicia">
+          <Key>
+            <PropertyRef Name="IdFranquicia" />
+          </Key>
+          <Property Name="IdFranquicia" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="RUC" Type="String" Nullable="false" MaxLength="11" FixedLength="true" Unicode="false" />
+          <Property Name="PaisOrigen" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="Eliminado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Sede" Relationship="Self.FK_Sede_Franquicia" FromRole="Franquicia" ToRole="Sede" />
+        </EntityType>
+        <EntityType Name="Distribuidor">
+          <Key>
+            <PropertyRef Name="IdDistribuidor" />
+          </Key>
+          <Property Name="IdDistribuidor" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RUC" Type="String" Nullable="false" MaxLength="11" FixedLength="true" Unicode="false" />
+          <Property Name="RazonSocial" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Rubro" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Eliminado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Sede" Relationship="Self.FK_Sede_Distribuidor" FromRole="Distribuidor" ToRole="Sede" />
+        </EntityType>
+        <EntityType Name="Sede">
+          <Key>
+            <PropertyRef Name="IdSede" />
+          </Key>
+          <Property Name="IdSede" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="Direccion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Estado" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="FechaInauguracion" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FechaClausura" Type="DateTime" Precision="0" />
+          <Property Name="IdFranquicia" Type="Int32" Nullable="false" />
+          <Property Name="IdDistribuidor" Type="Int32" Nullable="false" />
+          <Property Name="Eliminado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Franquicia" Relationship="Self.FK_Sede_Franquicia" FromRole="Sede" ToRole="Franquicia" />
+          <NavigationProperty Name="Distribuidor" Relationship="Self.FK_Sede_Distribuidor" FromRole="Sede" ToRole="Distribuidor" />
+        </EntityType>
+        <Association Name="FK_Sede_Franquicia">
+          <End Role="Franquicia" Type="Self.Franquicia" Multiplicity="1" />
+          <End Role="Sede" Type="Self.Sede" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Franquicia">
+              <PropertyRef Name="IdFranquicia" />
+            </Principal>
+            <Dependent Role="Sede">
+              <PropertyRef Name="IdFranquicia" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sede_Distribuidor">
+          <End Role="Distribuidor" Type="Self.Distribuidor" Multiplicity="1" />
+          <End Role="Sede" Type="Self.Sede" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Distribuidor">
+              <PropertyRef Name="IdDistribuidor" />
+            </Principal>
+            <Dependent Role="Sede">
+              <PropertyRef Name="IdDistribuidor" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SedesFitDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Franquicia" EntityType="Self.Franquicia" />
+          <EntitySet Name="Distribuidor" EntityType="Self.Distribuidor" />
+          <EntitySet Name="Sede" EntityType="Self.Sede" />
+          <AssociationSet Name="FK_Sede_Franquicia" Association="Self.FK_Sede_Franquicia">
+            <End Role="Franquicia" EntitySet="Franquicia" />
+            <End Role="Sede" EntitySet="Sede" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sede_Distribuidor" Association="Self.FK_Sede_Distribuidor">
+            <End Role="Distribuidor" EntitySet="Distribuidor" />
+            <End Role="Sede" EntitySet="Sede" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SedesFitDBModelStoreContainer" CdmEntityContainer="SedesFitDBEntities">
+          <EntitySetMapping Name="Franquicia">
+            <EntityTypeMapping TypeName="SedesFitDBModel.Franquicia">
+              <MappingFragment StoreEntitySet="Franquicia">
+                <ScalarProperty Name="IdFranquicia" ColumnName="IdFranquicia" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="RUC" ColumnName="RUC" />
+                <ScalarProperty Name="PaisOrigen" ColumnName="PaisOrigen" />
+                <ScalarProperty Name="Eliminado" ColumnName="Eliminado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Distribuidor">
+            <EntityTypeMapping TypeName="SedesFitDBModel.Distribuidor">
+              <MappingFragment StoreEntitySet="Distribuidor">
+                <ScalarProperty Name="IdDistribuidor" ColumnName="IdDistribuidor" />
+                <ScalarProperty Name="RUC" ColumnName="RUC" />
+                <ScalarProperty Name="RazonSocial" ColumnName="RazonSocial" />
+                <ScalarProperty Name="Rubro" ColumnName="Rubro" />
+                <ScalarProperty Name="Eliminado" ColumnName="Eliminado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sede">
+            <EntityTypeMapping TypeName="SedesFitDBModel.Sede">
+              <MappingFragment StoreEntitySet="Sede">
+                <ScalarProperty Name="IdSede" ColumnName="IdSede" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="FechaInauguracion" ColumnName="FechaInauguracion" />
+                <ScalarProperty Name="FechaClausura" ColumnName="FechaClausura" />
+                <ScalarProperty Name="IdFranquicia" ColumnName="IdFranquicia" />
+                <ScalarProperty Name="IdDistribuidor" ColumnName="IdDistribuidor" />
+                <ScalarProperty Name="Eliminado" ColumnName="Eliminado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

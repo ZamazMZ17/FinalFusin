@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Diagrams>
+      <Diagram DiagramId="07bf7750de0b58f0bcf2ef15248db6bf" Name="Diagram1">
+        <EntityTypeShape EntityType="TalleresDBModel.Concesionario" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TalleresDBModel.Proveedor" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TalleresDBModel.Taller" Width="1.5" PointX="3.75" PointY="1.75" IsExpanded="true" />
+        <AssociationConnector Association="TalleresDBModel.FK_Taller_Concesionario" ManuallyRouted="false" />
+        <AssociationConnector Association="TalleresDBModel.FK_Taller_Proveedor" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
